@@ -15,6 +15,7 @@
 }
 
 html {
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -805,13 +806,19 @@ a:hover {
   border-radius: 999px;
 }
 
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current="page"],
+.nav-links a[aria-current="location"]:not(.btn) {
   color: var(--color-primary-dark);
   font-weight: 600;
 }
 
+.nav-links .nav-cta a.btn[aria-current="location"] {
+  background: var(--color-primary-dark);
+}
+
 @media (min-width: 800px) {
-  .nav-links a[aria-current="page"] {
+  .nav-links a[aria-current="page"],
+  .nav-links a[aria-current="location"]:not(.btn) {
     box-shadow: 0 2px 0 var(--color-primary);
   }
 }

@@ -80,12 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var SHOW_AFTER = 120;
   var circumference = 2 * Math.PI * bar.r.baseVal.value;
-  var ticking = false;
-
-  bar.style.strokeDasharray = circumference;
-
   function update() {
-    ticking = false;
     var doc = document.documentElement;
     var scrollable = doc.scrollHeight - window.innerHeight;
     var offset = window.pageYOffset || doc.scrollTop;
@@ -95,14 +90,8 @@ document.addEventListener("DOMContentLoaded", function () {
     button.classList.toggle("is-visible", scrollable > 0 && offset > SHOW_AFTER);
   }
 
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(update);
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 
   button.addEventListener("click", function () {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -182,4 +171,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var toggle = document.querySelector(".nav-toggle");
   if (toggle) toggle.addEventListener("click", function () { close(false); });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var header = document.querySelector(".site-header");
+  var items = [];
+
+  document.querySelectorAll(".nav-links a[href*='#']").forEach(function (link) {
+    var url = new URL(link.getAttribute("href"), location.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    var section = document.getElementById(url.hash.slice(1));
+    if (section) items.push({ link: link, section: section });
+  });
+
+  if (!items.length) return;
+
+  var current = null;
+
+  function update() {
+    var offset = (header ? header.offsetHeight : 0) + 24;
+    var doc = document.documentElement;
+    var atBottom = window.innerHeight + (window.pageYOffset || doc.scrollTop) >= doc.scrollHeight - 2;
+    var active = null;
+
+    items.forEach(function (item) {
+      if (item.section.getBoundingClientRect().top <= offset) active = item;
+    });
+    if (atBottom) active = items[items.length - 1];
+    if (active === current) return;
+
+    current = active;
+    items.forEach(function (item) {
+      if (item === active) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
+    });
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 });
