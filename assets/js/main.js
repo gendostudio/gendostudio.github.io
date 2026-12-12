@@ -217,3 +217,47 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", update);
   update();
 });
+document.addEventListener("DOMContentLoaded", function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var groups = [
+    ".hero-inner > *",
+    ".hero-apps li",
+    ".section-head",
+    ".app-grid .app-card",
+    ".stats-grid .stat-card",
+    ".why-grid .why-card",
+    ".contact-grid .contact-card"
+  ];
+  var seen = new Map();
+  var targets = [];
+
+  groups.forEach(function (selector) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      var parent = el.parentElement;
+      var index = seen.get(parent) || 0;
+      seen.set(parent, index + 1);
+      el.style.setProperty("--reveal-delay", Math.min(index, 5) * 80 + "ms");
+      el.classList.add("reveal");
+      targets.push(el);
+    });
+  });
+
+  if (!targets.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      observer.unobserve(el);
+      el.classList.add("is-visible");
+      el.addEventListener("animationend", function () {
+        el.classList.remove("reveal", "is-visible");
+        el.style.removeProperty("--reveal-delay");
+      }, { once: true });
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  targets.forEach(function (el) { observer.observe(el); });
+});
