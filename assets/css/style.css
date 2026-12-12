@@ -8,6 +8,7 @@
   --max-width: 1120px;
   --radius: 14px;
   --shadow: 0 4px 20px rgba(46, 33, 25, 0.06);
+  --icon-size: 56px;
 }
 
 * {
@@ -388,9 +389,9 @@ main a:not(.btn):hover {
 }
 
 .app-icon-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 14px;
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(46, 33, 25, 0.16), 0 0 0 1px rgba(46, 33, 25, 0.05);
@@ -1507,6 +1508,10 @@ p {
   margin-top: auto;
 }
 
+.app-card .app-guide {
+  align-self: flex-start;
+}
+
 .app-guide {
   font-size: 0.88rem;
   font-weight: 600;
@@ -1629,13 +1634,6 @@ p {
   align-items: flex-start;
 }
 
-.tool-list img {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-}
-
 .tool-list a {
   font-weight: 600;
   color: var(--color-primary-dark);
@@ -1677,4 +1675,34 @@ p {
 .why-list p {
   margin: 0;
   color: var(--color-text-muted);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 559px) {
+  .hero-visual {
+    width: min(220px, 62vw);
+  }
+
+  .app-card {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .app-group .app-card > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .app-group + .app-group {
+    margin-top: 28px;
+  }
+
+  .flagship {
+    padding: 18px;
+    margin-bottom: 32px;
+  }
 }
