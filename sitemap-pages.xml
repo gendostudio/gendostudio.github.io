@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gendo-studio.web.app/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/" />
+  </url>
+  <url>
+    <loc>https://gendo-studio.web.app/vi/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/" />
+  </url>
+  <url>
+    <loc>https://gendo-studio.web.app/help</loc>
+    <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/help" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/help" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/help" />
+  </url>
+  <url>
+    <loc>https://gendo-studio.web.app/vi/help</loc>
+    <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/help" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/help" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/help" />
+  </url>
+  <url>
+    <loc>https://gendo-studio.web.app/faq</loc>
+    <lastmod>2026-10-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/faq" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/faq" />
+  </url>
+  <url>
+    <loc>https://gendo-studio.web.app/vi/faq</loc>
+    <lastmod>2026-10-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gendo-studio.web.app/faq" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gendo-studio.web.app/vi/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gendo-studio.web.app/faq" />
+  </url>
+</urlset>

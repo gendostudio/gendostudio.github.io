@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gendo-studio.web.app/sitemap_index.xml
