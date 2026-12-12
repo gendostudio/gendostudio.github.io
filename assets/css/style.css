@@ -1351,8 +1351,6 @@ p {
   display: grid;
   place-items: center;
   padding: 56px 16px 48px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
 
 .hero-stage::before,
@@ -1447,8 +1445,12 @@ p {
   }
 
   .hero-copy {
+    width: 100%;
     padding-bottom: 0;
-    padding-right: 44%;
+  }
+
+  .hero-copy > * {
+    max-width: min(540px, calc(52vw - 40px));
   }
 
   .hero-stage {
@@ -1457,8 +1459,6 @@ p {
     inset: 0 0 0 auto;
     width: 48%;
     padding: 0 24px 0 11%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-    mask-image: linear-gradient(to bottom, #000 86%, transparent);
   }
 
   .hero-stage::before {
@@ -1473,6 +1473,12 @@ p {
 @media (min-width: 1200px) {
   .hero-stage {
     --hero-tile: 124px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero-stage {
+    --hero-tile: 148px;
   }
 }
 
