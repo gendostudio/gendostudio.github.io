@@ -223,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var groups = [
     ".hero-copy > *",
-    ".hero-visual",
+    ".hero-icons li",
     ".section-head",
     ".flagship",
     ".group-title",

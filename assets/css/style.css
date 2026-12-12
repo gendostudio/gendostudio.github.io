@@ -1293,22 +1293,26 @@ p {
 /* ---------- Landing layout ---------- */
 
 .hero {
-  padding: 40px 0 0;
+  position: relative;
   overflow: hidden;
-}
-
-.hero-split {
-  display: grid;
-  gap: 28px;
-  align-items: end;
+  padding: 40px 0 0;
+  background:
+    radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 70%),
+    var(--color-bg);
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 16px;
   align-items: flex-start;
-  padding-bottom: 8px;
+  padding-bottom: 32px;
+}
+
+.hero-copy > * {
+  max-width: 540px;
 }
 
 .hero-copy p.lead {
@@ -1340,38 +1344,135 @@ p {
   flex-wrap: wrap;
 }
 
-.hero-visual {
-  justify-self: center;
-  width: min(280px, 70vw);
-  align-self: end;
+/* Orange stage behind the icon wall: a dark band on the slanted edge, then the panel. */
+.hero-stage {
+  --hero-tile: 88px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
 
-.hero-visual img {
+.hero-stage::before,
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hero-stage::before {
+  background: var(--color-accent);
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-stage::after {
+  background:
+    radial-gradient(60% 50% at 80% 15%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(165deg, #ff7d22 0%, var(--color-primary) 50%, #e8560a 100%);
+  clip-path: polygon(0 calc(12% + 12px), 100% 12px, 100% 100%, 0 100%);
+}
+
+.hero-icons {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, calc(var(--hero-tile) * 4));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-icons a {
+  display: block;
+  margin: 7px;
+  border-radius: 22%;
+  box-shadow: 0 8px 22px rgba(120, 30, 0, 0.28);
+  transition: box-shadow 0.2s ease;
+}
+
+.hero-icons a:hover {
+  box-shadow: 0 12px 28px rgba(120, 30, 0, 0.4);
+}
+
+.hero-icons a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.hero-icons img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -2px 24px rgba(46, 33, 25, 0.14);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  object-fit: cover;
+  background: #fff;
 }
 
-@media (min-width: 800px) {
-  .hero {
-    padding-top: 56px;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-icons a {
+    animation: icon-float 7s ease-in-out infinite;
   }
 
-  .hero-split {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 48px;
+  .hero-icons li:nth-child(4n + 2) a {
+    animation-delay: -2.3s;
+  }
+
+  .hero-icons li:nth-child(4n + 3) a {
+    animation-delay: -4.6s;
+  }
+}
+
+@keyframes icon-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (min-width: 480px) {
+  .hero-stage {
+    --hero-tile: 104px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 600px;
+    padding: 56px 0;
   }
 
   .hero-copy {
-    padding-bottom: 56px;
+    padding-bottom: 0;
+    padding-right: 44%;
   }
 
-  .hero-visual {
-    width: min(300px, 100%);
-    justify-self: end;
-    margin-right: 24px;
+  .hero-stage {
+    --hero-tile: 112px;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 48%;
+    padding: 0 24px 0 11%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  }
+
+  .hero-stage::before {
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-stage::after {
+    clip-path: polygon(calc(16% + 14px) 0, 100% 0, 100% 100%, 14px 100%);
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-stage {
+    --hero-tile: 124px;
   }
 }
 
@@ -1680,11 +1781,7 @@ p {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 559px) {
-  .hero-visual {
-    width: min(220px, 62vw);
-  }
-
-  .app-card {
+    .app-card {
     gap: 10px;
     padding: 16px;
   }
