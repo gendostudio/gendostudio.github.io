@@ -222,12 +222,16 @@ document.addEventListener("DOMContentLoaded", function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var groups = [
-    ".hero-inner > *",
-    ".hero-apps li",
+    ".hero-copy > *",
+    ".hero-visual",
     ".section-head",
+    ".flagship",
+    ".group-title",
     ".app-grid .app-card",
+    ".video-card",
+    ".tool-list li",
     ".stats-grid .stat-card",
-    ".why-grid .why-card",
+    ".why-list li",
     ".contact-grid .contact-card"
   ];
   var seen = new Map();
@@ -260,4 +264,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 
   targets.forEach(function (el) { observer.observe(el); });
+});
+
+document.addEventListener("click", function (event) {
+  var button = event.target.closest ? event.target.closest(".video-play") : null;
+  if (!button) return;
+  var frame = document.createElement("iframe");
+  frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(button.getAttribute("data-video")) + "?autoplay=1&rel=0";
+  frame.title = button.getAttribute("data-title") || "";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  button.replaceWith(frame);
+  frame.focus();
 });
